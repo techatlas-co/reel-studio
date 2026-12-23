@@ -3,111 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Put your Claude website online, on free hosting and your own domain · Tech Atlas</title>
-<meta name="description" content="Move a website you made with Claude to free Cloudflare hosting, then connect your own domain. Exact steps, real costs, common problems.">
+<title>Put your Claude website online for free, then on your own name · Tech Atlas</title>
+<meta name="description" content="A simple step-by-step guide: take the website Claude made for you, put it online for free, and connect your own name like yourshop.in. No coding.">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div class="bar"><div class="in">
+  <a class="brand" href="/">Tech <span>Atlas</span></a>
+  <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+  <span class="prog-t" id="ptext">0 of 11 done</span>
+</div></div>
+
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Tech <span>Atlas</span></a><a class="ig" href="https://www.instagram.com/" data-ig>Instagram</a></header>
 
-<p class="kicker">Guide 01 · Websites</p>
-<h1>Put your Claude website online, on free hosting and your own domain</h1>
-<p class="lede">You made a website with Claude. This guide moves it to free hosting with a clean address, and then, if you want, onto a domain that is yours, like <code>sunrisebakery.in</code>.</p>
-<div class="meta"><span>About 20 minutes</span><span>Hosting: free</span><span>Own domain: from about ₹900 a year</span><span>Checked 23 Dec 2026</span></div>
+<section class="hero">
+  <span class="kicker">Guide 01 · Websites</span>
+  <h1>Put your Claude website online for free, then on your own name</h1>
+  <p class="lede">Claude made you a website. Now let's put it on the internet with a link you control. No coding. Just follow the boxes and tick each one.</p>
+  <ul class="chips"><li>⏱ About 15 minutes</li><li>₹0 for the free link</li><li>No coding needed</li></ul>
+  <div class="browser" aria-label="Example of the finished website">
+    <div class="top"><span class="dots"><i></i><i></i><i></i></span><span class="url">🔒 <b>sunrise-bakery.pages.dev</b></span></div>
+    <div class="body"><div class="site-demo"><div class="n">🧁 Sunrise Bakery</div><div class="s">Fresh cakes every morning</div><span class="btn">Order on WhatsApp</span></div></div>
+  </div>
+  <p class="time" style="margin-top:10px">This is what you will have at the end of Part 1.</p>
+</section>
 
-<ul class="toc">
-<li><a href="#before">Before you start</a></li>
-<li><a href="#step1">1. Get your website as a file</a></li>
-<li><a href="#step2">2. Put it online for free</a></li>
-<li><a href="#step3">3. Connect your own domain (optional)</a></li>
-<li><a href="#free-domain">About "free domains"</a></li>
-<li><a href="#problems">If something goes wrong</a></li>
-</ul>
+<!-- PART 1 -->
+<section class="part">
+  <div class="part-h"><span class="tag">PART 1</span><h2>Get a free website link</h2></div>
+  <p class="sub">Free forever. Your site gets a link like <code>yourname.pages.dev</code>.</p>
 
-<h2 id="before">Before you start</h2>
-<p>You need three things:</p>
-<ul>
-<li>The website you made in Claude, open in a chat.</li>
-<li>A computer. A phone works for the first step, but uploading is easier on a computer.</li>
-<li>A free Cloudflare account. Sign up at <a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com</a> with your email.</li>
-</ul>
-<p>The publish link that Claude gives you already works, but the address belongs to Claude and you cannot change it. The steps below give you an address you control.</p>
+  <article class="step" data-step="1">
+    <div class="step-h"><span class="num">1</span><div><h3>Ask Claude for your website as one file</h3><span class="time">1 minute</span></div></div>
+    <div class="body">
+      <p>Open the chat where Claude made your website. Copy this message and send it:</p>
+      <div class="copy"><span class="lbl">Send this to Claude</span><span class="txt">Give me the complete website as one single index.html file, with all styles and scripts inside it.</span><br><button type="button">Copy message</button></div>
+      <div class="screen"><div class="cap">What you will see (simplified)</div><div class="area"><div class="main chat">
+        <div class="msg me">Give me the complete website as one single index.html file…</div>
+        <div class="msg ai">Here is your website as one file: <span class="file"><span class="ic">HTML</span>index.html</span></div>
+      </div></div></div>
+      <label class="tick"><input type="checkbox"> I did this</label>
+    </div>
+  </article>
 
-<h2 id="step1">1. Get your website as a file</h2>
-<ol class="steps">
-<li>Open the chat where Claude made your website.</li>
-<li>Send this message: <code>Give me the complete website as one single index.html file, with all styles and scripts inside it.</code></li>
-<li>When Claude shows the file, use the download option in the lower-right corner of the file window. If you only see the code, copy all of it, paste it into Notepad (Windows) or TextEdit in plain-text mode (Mac), and save it as <code>index.html</code>.</li>
-<li>Make a new folder on your desktop called <code>my-site</code> and put <code>index.html</code> inside it. If your site uses your own photos, put those in the same folder.</li>
-<li>Double-click <code>index.html</code>. It should open in your browser and look the same as it did in Claude. If it does, the file is ready.</li>
-</ol>
-<div class="note"><b>The file name matters.</b>It must be exactly <code>index.html</code>, all lowercase. A file saved as <code>index.html.txt</code> will not work. On Windows, turn on "File name extensions" in File Explorer's View menu to check.</div>
+  <article class="step" data-step="2">
+    <div class="step-h"><span class="num">2</span><div><h3>Save the file on your computer</h3><span class="time">2 minutes</span></div></div>
+    <div class="body">
+      <p>Click the file Claude made. In the <b>bottom-right corner</b> of the file window there is a <b>download</b> option. Click it.</p>
+      <p>Make sure the saved file is named exactly <code>index.html</code>.</p>
+      <div class="note warn"><b>No download button?</b>Copy all the code Claude shows. Open Notepad (Windows) or TextEdit (Mac), paste, and save it as <code>index.html</code>. On Mac, first choose Format → Make Plain Text.</div>
+      <label class="tick"><input type="checkbox"> I have index.html</label>
+    </div>
+  </article>
 
-<h2 id="step2">2. Put it online for free</h2>
-<p>Cloudflare Pages hosts simple websites at no cost. Your site gets an address ending in <code>.pages.dev</code>.</p>
-<ol class="steps">
-<li>Log in at <a href="https://dash.cloudflare.com">dash.cloudflare.com</a>.</li>
-<li>In the left menu, open <span class="ui">Workers &amp; Pages</span>, then click <span class="ui">Create application</span>.</li>
-<li>Choose the Pages option to upload your own files, labelled <span class="ui">Drag and drop your files</span>, and click <span class="ui">Get started</span>.</li>
-<li>Type a project name, for example <code>sunrise-bakery</code>. This becomes your address: <code>sunrise-bakery.pages.dev</code>. Use lowercase letters and dashes only.</li>
-<li>Drag your <code>my-site</code> folder into the upload box, or upload it as a zip file, then click <span class="ui">Deploy site</span>.</li>
-<li>Wait about a minute, then open the address Cloudflare shows you. Your website is now live, on secure https, for anyone to visit.</li>
-</ol>
-<div class="note"><b>To change the site later</b>Ask Claude for the updated <code>index.html</code>, then open your project in Workers &amp; Pages and choose <span class="ui">Create deployment</span> to upload the folder again. Your address stays the same.</div>
-<p>Free limits worth knowing: up to 1,000 files and 25 MB per file when you upload by drag and drop. A one-page website uses one or two files.</p>
+  <article class="step" data-step="3">
+    <div class="step-h"><span class="num">3</span><div><h3>Put it in a folder and test it</h3><span class="time">1 minute</span></div></div>
+    <div class="body">
+      <p>Make a new folder on your desktop called <code>my-site</code>. Move <code>index.html</code> into it. If your website uses your own photos, put them in the same folder.</p>
+      <div class="screen"><div class="cap">Your folder</div><div class="area"><div class="folder">📁 <b>my-site</b><br><span class="file" style="margin-top:8px"><span class="ic">HTML</span>index.html</span></div></div></div>
+      <p><b>Test:</b> double-click <code>index.html</code>. Your website opens in the browser? Perfect, the file is ready.</p>
+      <label class="tick"><input type="checkbox"> My site opens from the folder</label>
+    </div>
+  </article>
 
-<h2 id="step3">3. Connect your own domain (optional)</h2>
-<p>A domain is the name people type, like <code>sunrisebakery.in</code>. Domains are not free. You rent them yearly from a registrar.</p>
-<table>
-<thead><tr><th>Domain</th><th>Typical yearly cost</th><th>Good for</th></tr></thead>
-<tbody>
-<tr><td><code>.in</code></td><td>About ₹600–₹1,000 to renew, plus 18% GST</td><td>Businesses in India</td></tr>
-<tr><td><code>.com</code></td><td>About ₹900–₹1,850 to renew, plus GST</td><td>Customers anywhere</td></tr>
-</tbody>
-</table>
-<p>Registrars often sell the first year for ₹1 to ₹199, then charge the normal price. <strong>Always check the renewal price</strong> before you buy, because that is what you will pay every year after.</p>
-<p>Cloudflare also sells many domains at cost, with no markup, inside the same account. You need a card to pay.</p>
+  <article class="step" data-step="4">
+    <div class="step-h"><span class="num">4</span><div><h3>Make a free Cloudflare account</h3><span class="time">2 minutes</span></div></div>
+    <div class="body">
+      <p>Cloudflare is a big, trusted company that will keep your website online for free.</p>
+      <p>Go to <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com/sign-up</a>, sign up with your email, and confirm the email they send you.</p>
+      <label class="tick"><input type="checkbox"> I have a Cloudflare account</label>
+    </div>
+  </article>
 
-<h3>Connect the domain</h3>
-<ol class="steps">
-<li>Buy the domain you want from any registrar, or from Cloudflare.</li>
-<li>If you bought it somewhere else, add it to Cloudflare first. In the dashboard, add a domain, pick the Free plan, and Cloudflare will give you two nameserver addresses.</li>
-<li>Log in to the registrar where you bought the domain, find the nameserver setting for that domain, and replace the existing nameservers with Cloudflare's two. This change can take up to 24 hours, though it is often faster.</li>
-<li>When Cloudflare shows the domain as active, open <span class="ui">Workers &amp; Pages</span>, select your project, and open <span class="ui">Custom domains</span>.</li>
-<li>Click <span class="ui">Set up a custom domain</span>, type your domain, and confirm. Cloudflare adds the settings and the security certificate for you.</li>
-</ol>
-<p>Your website now opens at your own domain. The <code>.pages.dev</code> address keeps working too.</p>
+  <article class="step" data-step="5">
+    <div class="step-h"><span class="num">5</span><div><h3>Start a new website</h3><span class="time">1 minute</span></div></div>
+    <div class="body">
+      <p>After you log in, click <b>Workers &amp; Pages</b> in the menu on the left. Then click <b>Create application</b>.</p>
+      <div class="screen"><div class="cap">Click the highlighted parts (simplified)</div><div class="area">
+        <div class="side"><div>Home</div><div>Domains</div><div class="hl">Workers &amp; Pages</div><div>Settings</div></div>
+        <div class="main"><b>Workers &amp; Pages</b><p style="margin:6px 0 10px;color:#5c5966;font-size:13px">Your websites will appear here.</p><span class="fake-btn hl-btn">Create application</span></div>
+      </div></div>
+      <label class="tick"><input type="checkbox"> I clicked Create application</label>
+    </div>
+  </article>
 
-<h2 id="free-domain">About "free domains"</h2>
-<p>You will see videos promising a free <code>.com</code> forever. A real <code>.com</code> or <code>.in</code> always has a yearly fee. Offers that look free usually mean one of these:</p>
-<ul>
-<li>A first-year discount, with full price on renewal.</li>
-<li>A free domain bundled with a paid hosting plan.</li>
-<li>A free name under someone else's domain, like <code>yourname.pages.dev</code>. These are fine and reliable, and this guide already gives you one.</li>
-</ul>
-<p>Avoid services that "give" you a domain but keep control of it. Freenom, once the best-known free-domain service, stopped offering new free domains in 2023, and people lost addresses they had been using.</p>
+  <article class="step" data-step="6">
+    <div class="step-h"><span class="num">6</span><div><h3>Upload your folder</h3><span class="time">3 minutes</span></div></div>
+    <div class="body">
+      <p>Choose the option to upload your own files (it says <b>Drag and drop your files</b>) and click <b>Get started</b>.</p>
+      <p>Type a name for your website, like <code>sunrise-bakery</code>. This name becomes your link. Use small letters and dashes only.</p>
+      <p>Now drag your <code>my-site</code> folder into the box and click <b>Deploy site</b>.</p>
+      <div class="screen"><div class="cap">Drag your folder here (simplified)</div><div class="area"><div class="main">
+        <div class="input" style="margin-bottom:10px">Project name: <b>sunrise-bakery</b></div>
+        <div class="drop">📁 Drop <b>my-site</b> here</div>
+        <div style="margin-top:10px"><span class="fake-btn hl-btn">Deploy site</span></div>
+      </div></div></div>
+      <label class="tick"><input type="checkbox"> I clicked Deploy site</label>
+    </div>
+  </article>
 
-<h2 id="problems">If something goes wrong</h2>
-<h3>The page is blank or shows a file list</h3>
-<p>The file is not named <code>index.html</code>, or it is inside a second folder. Upload the folder that contains <code>index.html</code> directly.</p>
-<h3>Pictures do not show</h3>
-<p>The images are not in the upload, or their names in the code do not match the file names exactly, including capital letters. Ask Claude: <code>List every image file this page needs and the exact name it expects.</code></p>
-<h3>My changes do not appear</h3>
-<p>Upload the new version with <span class="ui">Create deployment</span>, then refresh your browser. On a phone, close the tab and open it again.</p>
-<h3>The domain does not open yet</h3>
-<p>Nameserver changes can take up to 24 hours. Check that the registrar shows exactly Cloudflare's two nameservers, with nothing else listed.</p>
+  <article class="step" data-step="7">
+    <div class="step-h"><span class="num">7</span><div><h3>Open your live website 🎉</h3><span class="time">1 minute</span></div></div>
+    <div class="body">
+      <p>Wait about one minute. Cloudflare shows your new link. Click it. Your website is now online, safe (🔒), and anyone in the world can open it.</p>
+      <div class="note ok"><b>Share it anywhere</b>Send the link on WhatsApp, put it in your Instagram bio, or print it on your shop card.</div>
+      <div class="note"><b>Want to change something later?</b>Ask Claude for the new <code>index.html</code>, open your website in Workers &amp; Pages, click <b>Create deployment</b>, and upload the folder again. Your link stays the same.</div>
+      <label class="tick"><input type="checkbox"> My website is live</label>
+    </div>
+  </article>
+</section>
 
-<h2>Sources</h2>
-<ul class="sources">
-<li><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Cloudflare Pages: Direct Upload</a></li>
-<li><a href="https://developers.cloudflare.com/pages/platform/custom-domains/">Cloudflare Pages: Custom domains</a></li>
-<li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">Claude Help Center: Artifacts</a></li>
-<li><a href="https://www.hostinger.com/in/tld/in-domain">Hostinger India: .in domain pricing</a> (example of first-year vs renewal pricing)</li>
-</ul>
-<p class="sources">Menus can change. If a button has a slightly different name, look for the closest match. Prices are typical ranges seen in December 2026, not quotes.</p>
+<!-- PART 2 -->
+<section class="part">
+  <div class="part-h"><span class="tag">PART 2</span><h2>Use your own name (optional)</h2></div>
+  <p class="sub">Like <code>sunrisebakery.in</code> instead of <code>sunrise-bakery.pages.dev</code>. This part costs money, because website names are rented every year.</p>
 
-<footer>Tech Atlas · Clear guides to AI and technology · <a href="/">All guides</a></footer>
+  <div class="words" aria-label="Three words explained simply">
+    <div><b>Domain</b> The name of your website, like a name board on a shop.</div>
+    <div><b>Seller</b> The company you rent the name from, for example GoDaddy, Hostinger or Cloudflare.</div>
+    <div><b>Nameservers</b> A setting that tells the internet where your website lives. Changing it is like telling the post office your new address.</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Ending</th><th>Usual price per year</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><b>.in</b></td><td>About ₹600 – ₹1,000 + 18% GST</td><td>Shops and services in India</td></tr>
+      <tr><td><b>.com</b></td><td>About ₹900 – ₹1,850 + 18% GST</td><td>Customers anywhere</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><b>Watch the second-year price</b>Sellers often show ₹1 or ₹199 for the first year. The real price comes next year. Look for the word "renews at" before you pay.</div>
+
+  <article class="step" data-step="8">
+    <div class="step-h"><span class="num">8</span><div><h3>Rent your name</h3><span class="time">5 minutes</span></div></div>
+    <div class="body">
+      <p>Search for your name on any seller's website and buy it for 1 year. Short and easy to spell is best.</p>
+      <p>Cloudflare also sells names at the real cost, with no extra charge, in the same account you already made. It needs a card.</p>
+      <label class="tick"><input type="checkbox"> I own my name</label>
+    </div>
+  </article>
+
+  <article class="step" data-step="9">
+    <div class="step-h"><span class="num">9</span><div><h3>Add your name to Cloudflare</h3><span class="time">3 minutes</span></div></div>
+    <div class="body">
+      <p><i>Bought the name from Cloudflare? Skip to step 11.</i></p>
+      <p>In Cloudflare, click <b>Add a domain</b>, type your name, and choose the <b>Free</b> plan. Cloudflare then shows you <b>two nameservers</b>. They look like <code>ada.ns.cloudflare.com</code>. Keep this page open.</p>
+      <label class="tick"><input type="checkbox"> I can see my two nameservers</label>
+    </div>
+  </article>
+
+  <article class="step" data-step="10">
+    <div class="step-h"><span class="num">10</span><div><h3>Give the seller your new address</h3><span class="time">5 minutes + waiting</span></div></div>
+    <div class="body">
+      <p>Log in to the seller where you bought the name. Open your name's settings and find <b>Nameservers</b>. Choose <b>Custom</b>, remove what is there, and paste Cloudflare's two nameservers. Save.</p>
+      <div class="screen"><div class="cap">At your seller (simplified)</div><div class="area"><div class="main">
+        <b>Nameservers</b> <span style="color:#5c5966;font-size:13px">· Custom</span>
+        <div class="input" style="margin-top:8px">ada.ns.cloudflare.com</div>
+        <div class="input" style="margin-top:6px">bob.ns.cloudflare.com</div>
+        <div style="margin-top:10px"><span class="fake-btn hl-btn">Save</span></div>
+      </div></div></div>
+      <div class="note"><b>Now wait a little</b>This can take up to 24 hours, but it is often done in under an hour. Cloudflare emails you when your name is ready.</div>
+      <label class="tick"><input type="checkbox"> Cloudflare says my name is active</label>
+    </div>
+  </article>
+
+  <article class="step" data-step="11">
+    <div class="step-h"><span class="num">11</span><div><h3>Connect your name to your website</h3><span class="time">2 minutes</span></div></div>
+    <div class="body">
+      <p>Open <b>Workers &amp; Pages</b>, click your website, then open <b>Custom domains</b>. Click <b>Set up a custom domain</b>, type your name, and confirm.</p>
+      <div class="screen"><div class="cap">Inside your website's page (simplified)</div><div class="area"><div class="main">
+        <span class="fake-btn alt">Deployments</span> <span class="fake-btn alt hl-btn">Custom domains</span>
+        <div style="margin-top:12px"><span class="fake-btn">Set up a custom domain</span></div>
+      </div></div></div>
+      <p>Cloudflare does the rest, including the 🔒 safety lock. Your old <code>.pages.dev</code> link keeps working too.</p>
+      <label class="tick"><input type="checkbox"> My website opens on my own name</label>
+    </div>
+  </article>
+</section>
+
+<div class="finish" id="finish">
+  <div class="big">🎉</div>
+  <h2>Your website is online</h2>
+  <p>Share the link, and follow Tech Atlas for the next guide.</p>
 </div>
+
+<section class="part">
+  <div class="part-h"><h2>"Free domain" videos: the truth</h2></div>
+  <p>A real <code>.com</code> or <code>.in</code> always costs money every year. When something says "free domain", it usually means one of these:</p>
+  <ul>
+    <li>Free for the first year only, then full price.</li>
+    <li>Free only if you buy a paid hosting plan.</li>
+    <li>A free name under someone else's name, like <code>yourname.pages.dev</code>. These are safe and reliable, and Part 1 already gave you one.</li>
+  </ul>
+  <p>Stay away from sites that "give" you a name but keep control of it. Freenom, once the best-known free-name site, stopped giving new free names in 2023, and many people lost the names they were using.</p>
+</section>
+
+<section class="part">
+  <div class="part-h"><h2>Stuck? Quick fixes</h2></div>
+  <details><summary>My page is blank, or shows a list of files</summary><p>The file must be named exactly <code>index.html</code>, and it must be directly inside the folder you upload, not inside a second folder.</p></details>
+  <details><summary>My photos don't show</summary><p>Put the photos in the same folder as <code>index.html</code> and upload again. Then ask Claude: <code>List every image file this page needs and the exact name it expects.</code> The names must match exactly, even capital letters.</p></details>
+  <details><summary>My changes don't appear</summary><p>Upload the new folder with <b>Create deployment</b>, then refresh the page. On a phone, close the tab and open the link again.</p></details>
+  <details><summary>My own name doesn't open yet</summary><p>Give it up to 24 hours. Check that your seller shows only Cloudflare's two nameservers and nothing else.</p></details>
+  <details><summary>Can I do this on my phone?</summary><p>Steps 1, 4 and 8 to 11 work on a phone. Saving and uploading the folder (steps 2, 3 and 6) is much easier on a computer.</p></details>
+</section>
+
+<p class="sources">Checked on 23 Dec 2026 against
+<a href="https://developers.cloudflare.com/pages/get-started/direct-upload/" target="_blank" rel="noopener">Cloudflare: Direct Upload</a>,
+<a href="https://developers.cloudflare.com/pages/platform/custom-domains/" target="_blank" rel="noopener">Cloudflare: Custom domains</a>,
+<a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener">Claude Help Center: Artifacts</a> and
+<a href="https://www.hostinger.com/in/tld/in-domain" target="_blank" rel="noopener">an example seller's price page</a>.
+Screens above are simplified drawings, so button names on your screen may differ slightly. Prices are usual ranges, not quotes. Free upload limits: 1,000 files and 25 MB per file.</p>
+
+<footer>Tech Atlas · Simple guides to AI and technology · <a href="/">All guides</a></footer>
+</div>
+
+<script>
+(() => {
+  const key = "ta-guide-own-domain", steps = [...document.querySelectorAll(".step")];
+  const saved = JSON.parse(localStorage.getItem(key) || "[]");
+  const update = () => {
+    const done = steps.filter(s => s.querySelector("input").checked).length;
+    document.getElementById("pbar").style.width = (done / steps.length * 100) + "%";
+    document.getElementById("ptext").textContent = done + " of " + steps.length + " done";
+    localStorage.setItem(key, JSON.stringify(steps.map(s => s.querySelector("input").checked)));
+  };
+  steps.forEach((s, i) => {
+    const box = s.querySelector("input");
+    box.checked = !!saved[i]; s.classList.toggle("done", box.checked);
+    box.addEventListener("change", () => { s.classList.toggle("done", box.checked); update(); });
+  });
+  document.querySelectorAll(".copy button").forEach(b => b.addEventListener("click", async () => {
+    const t = b.parentElement.querySelector(".txt").textContent;
+    try { await navigator.clipboard.writeText(t); } catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector(".txt")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); }
+    b.textContent = "Copied ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy message"; b.classList.remove("ok"); }, 1800);
+  }));
+  update();
+})();
+</script>
 </body>
 </html>
