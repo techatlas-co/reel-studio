@@ -8,3 +8,4 @@ reel/sfx-src/
 *.wav
 !reel/sfx/*.wav
 __pycache__/
+site/media/
