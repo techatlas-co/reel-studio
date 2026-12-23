@@ -129,7 +129,7 @@ TEMPLATES.build = (sc, el, X) => {
   at.forEach((x) => ev(x, 'pop', .8)); ev(last, 'ding', .6);
   return (t) => {
     ent(ti, t, st + .05, 'up');
-    ti.textContent = t > last ? (sc.titleDone || 'Done! ✅') : (sc.title || 'Building…') + '.'.repeat(1 + Math.floor(t * 4) % 3);
+    ti.textContent = t > last ? (sc.titleDone || 'Done! ✅') : (sc.title || 'Building').replace(/[.…]+$/, '') + '.'.repeat(1 + Math.floor(t * 4) % 3);
     ent(win, t, st + .05, 'pop', .5, { rx: Math.sin(t * .9) * 4, ry: Math.sin(t * 1.3) * 6 });
     parts.forEach((p, j) => ent(p, t, at[j], j === 1 ? 'pop' : (j % 2 ? 'right' : 'left'), .4));
     const em = q(win, '.em'); if (em) tr(em, { y: Math.abs(Math.sin(t * 5)) * -22, r: Math.sin(t * 5) * 8 });

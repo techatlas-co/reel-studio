@@ -45,3 +45,11 @@ Other commands:
 - ~10 voice requests/day per voice model (2 models) → several reels a day. Resets 1:30 pm IST.
 - Google servers sometimes say "busy" (503): scripts wait and retry; word timing falls back to an estimate if needed.
 - Google Search grounding is not free → always pass official URLs to `new`.
+
+## Added 24 Dec 2026
+- **Page settings** `reel/reels/_page.json`: handle (@techatlas.co), avatar (`reel/assets/avatar.jpg`), music, and `voiceStyle` (the friendly persona added to every scene's voice direction). Every reel uses these automatically.
+- **Language rule**: only the spoken words (`cap`) are Hinglish. Every on-screen label and the Instagram caption are English (the script writer follows this).
+- **Faster render**: `render.mjs` uses up to 4 browser pages at once.
+- **Guide site** `site/`: home page + one folder per guide (`site/guides/<name>/index.html`), shared `style.css` + `guide.js` (tick boxes, copy buttons). Deploy: `npx wrangler pages deploy site --project-name techatlas-guides`.
+- **Posting**: `package.py` also copies the reel and cover to `site/media/` (public link Instagram downloads from). `reel/queue.json` lists reels in order with `at` (India time). `reel/post.py` posts the next due reel (needs `IG_TOKEN` in `.env`). `--dry` shows what it would post.
+- **Each reel needs a guide**: keyword → guide page. Add it to `queue.json` with the guide path.

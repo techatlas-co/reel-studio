@@ -3,6 +3,7 @@
 import { createRequire } from "module";
 import fs from "fs";
 import path from "path";
+import os from "os";
 import { spawn, execFileSync } from "child_process";
 const { chromium } = createRequire("/home/vj/EcomJ/tools/x.js")("playwright");
 
@@ -45,13 +46,37 @@ const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-framerate
   "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
   "-r", String(FPS), "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
 
-const t0 = Date.now();
-for (let f = 0; f < N; f++) {
-  await p.evaluate((t) => window.render(t), f / FPS);
-  const buf = await p.screenshot({ type: "jpeg", quality: 92 });
-  if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-  if (f % 150 === 0) process.stdout.write(`frame ${f}/${N}\n`);
+// several pages render frames at once (render(t) depends only on t); frames are written to ffmpeg in order
+const W = Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2)));
+const pages = [p];
+for (let i = 1; i < W; i++) {
+  const q = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await q.addInitScript(([s, t]) => { window.SPEC = s; window.TIMES = t; }, [spec, times]);
+  q.on("pageerror", (e) => errs.push(e.message));
+  await q.goto("file://" + path.join(root, spec.page || "studio.html"));
+  await q.evaluate(() => document.fonts.ready);
+  pages.push(q);
 }
+const t0 = Date.now(), done = new Map();
+let next = 0, written = 0;
+const flush = async () => {
+  while (done.has(written)) {
+    const buf = done.get(written); done.delete(written); written++;
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+    if (written % 150 === 0) process.stdout.write(`frame ${written}/${N}\n`);
+  }
+};
+let flushing = Promise.resolve();
+await Promise.all(pages.map(async (pg) => {
+  while (true) {
+    const f = next++; if (f >= N) break;
+    while (done.size > 120) await new Promise((r) => setTimeout(r, 20));   // keep memory small
+    await pg.evaluate((t) => window.render(t), f / FPS);
+    done.set(f, await pg.screenshot({ type: "jpeg", quality: 92 }));
+    flushing = flushing.then(flush);
+  }
+}));
+await flushing; await flush();
 ff.stdin.end();
 await new Promise((r) => ff.on("close", r));
 await b.close();
