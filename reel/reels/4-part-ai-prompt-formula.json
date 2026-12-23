@@ -38,12 +38,12 @@
    "stamp": "FORMULA",
    "emoji": "⚡",
    "chips": [
-    "Persona",
-    "Task",
-    "Context",
-    "Format"
+    "1",
+    "2",
+    "3",
+    "4"
    ],
-   "chipsLabel": "4 STEPS"
+   "chipsLabel": "PARTS"
   },
   {
    "type": "compare",
@@ -73,17 +73,18 @@
     "url": "Persona",
     "type": "Format"
    },
-   "step": "THE FORMULA",
-   "title": "Persona · Task · Context · Format",
+   "step": "✦",
+   "title": "The formula",
    "url": "claude.ai",
    "greet": "How can I help today? ✨",
-   "typed": "You are my writing assistant. Write a leave email to my manager for 26–27 Dec (family function). I'm a software engineer and Priya will cover my work. Keep it polite, 3 short lines."
+   "typed": "You are my writing assistant. Write a leave email to my manager for 26–27 Dec (family function). Polite, 3 lines.",
+   "stepLabel": "FORMULA"
   },
   {
    "type": "list",
    "cap": "Persona se role do. Task se specific action. Context se background, aur Format se output control karo.",
    "gstyle": "clear and structured breakdown, enthusiastic, friendly expert tone.",
-   "title": "The 4 parts of a good prompt",
+   "title": "The 4 parts",
    "items": [
     {
      "icon": "👤",

@@ -85,12 +85,12 @@ TEMPLATES.hook = (sc, el, X) => {
   };
 };
 
-const badge = (el, n) => mk(`<div class="badge"><i>${esc(n)}<span class="ring"></span></i>STEP</div>`, el);
+const badge = (el, n, label) => mk(`<div class="badge"><i>${esc(n)}<span class="ring"></span></i>${esc(label ?? "STEP")}</div>`, el);
 const drawBadge = (b, t, st) => { ent(b, t, st + .05, 'pop', .4); const rp = ((t - st) % 1.1) / 1.1; tr(q(b, '.ring'), { s: 1 + rp * .9, o: 1 - rp }); };
 
 TEMPLATES.prompt = (sc, el, X) => {
   const { cue, st, en } = X;
-  const b = sc.step ? badge(el, sc.step) : null;
+  const b = sc.step ? badge(el, sc.step, sc.stepLabel) : null;
   const ti = mk(`<div class="title" style="top:${b ? 130 : 20}px">${esc(sc.title)}</div>`, el);
   const url = sc.url || '';
   const win = mk(`<div class="card win abs" style="left:0;top:${b ? 300 : 190}px;width:920px"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><span></span></div></div>
@@ -142,7 +142,7 @@ TEMPLATES.build = (sc, el, X) => {
 
 TEMPLATES.publish = (sc, el, X) => {
   const { st, cue } = X;
-  const b = sc.step ? badge(el, sc.step) : null;
+  const b = sc.step ? badge(el, sc.step, sc.stepLabel) : null;
   const ti = mk(`<div class="title" style="top:130px">${esc(sc.title)}</div>`, el);
   const card = mk(`<div class="card abs" style="left:0;top:300px;width:920px;height:330px"><div class="pub"><span class="doc">${esc(sc.doc)}</span><span class="btn">${esc(sc.button || 'Publish')}</span></div></div>`, el);
   const rips = [0, 1, 2].map(() => mk(`<div class="rip"></div>`, el));
@@ -300,6 +300,14 @@ window.EVENTS = EV.sort((a, b) => a.t - b.t);
 let FORCE0 = false;
 window.coverTime = () => Math.max(...EV.filter((e) => e.t <= T.scenes[0].end + .01).map((e) => e.t), .5) + .9;
 window.renderCover = () => { FORCE0 = true; window.render(window.coverTime()); capEl.style.opacity = 0; FORCE0 = false; };
+// long titles shrink to one line (never overlap the cards under them); chip rows shrink to fit the width
+document.querySelectorAll('.title').forEach((el) => {
+  if (!el.textContent.trim()) return;
+  el.style.whiteSpace = 'nowrap'; let fs = 96;
+  while (el.scrollWidth > 920 && fs > 60) { fs -= 4; el.style.fontSize = fs + 'px'; el.style.letterSpacing = (-fs / 32) + 'px'; }
+  if (el.scrollWidth > 920) el.style.whiteSpace = 'normal';
+});
+document.querySelectorAll('.steps3').forEach((el) => { let k = 1; while (el.scrollWidth > 920 && k > .5) { k -= .05; el.style.transform = `scale(${k})`; el.style.transformOrigin = 'center'; } });
 window.render = (t) => {
   drawBg(t);
   document.querySelector('#prog i').style.width = (100 * cl(t / T.total)) + '%';
