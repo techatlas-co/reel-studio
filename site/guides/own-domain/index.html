@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your Claude website online, on free hosting and your own domain · Tech Atlas</title>
+<meta name="description" content="Move a website you made with Claude to free Cloudflare hosting, then connect your own domain. Exact steps, real costs, common problems.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Tech <span>Atlas</span></a><a class="ig" href="https://www.instagram.com/" data-ig>Instagram</a></header>
+
+<p class="kicker">Guide 01 · Websites</p>
+<h1>Put your Claude website online, on free hosting and your own domain</h1>
+<p class="lede">You made a website with Claude. This guide moves it to free hosting with a clean address, and then, if you want, onto a domain that is yours, like <code>sunrisebakery.in</code>.</p>
+<div class="meta"><span>About 20 minutes</span><span>Hosting: free</span><span>Own domain: from about ₹900 a year</span><span>Checked 23 Dec 2026</span></div>
+
+<ul class="toc">
+<li><a href="#before">Before you start</a></li>
+<li><a href="#step1">1. Get your website as a file</a></li>
+<li><a href="#step2">2. Put it online for free</a></li>
+<li><a href="#step3">3. Connect your own domain (optional)</a></li>
+<li><a href="#free-domain">About "free domains"</a></li>
+<li><a href="#problems">If something goes wrong</a></li>
+</ul>
+
+<h2 id="before">Before you start</h2>
+<p>You need three things:</p>
+<ul>
+<li>The website you made in Claude, open in a chat.</li>
+<li>A computer. A phone works for the first step, but uploading is easier on a computer.</li>
+<li>A free Cloudflare account. Sign up at <a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com</a> with your email.</li>
+</ul>
+<p>The publish link that Claude gives you already works, but the address belongs to Claude and you cannot change it. The steps below give you an address you control.</p>
+
+<h2 id="step1">1. Get your website as a file</h2>
+<ol class="steps">
+<li>Open the chat where Claude made your website.</li>
+<li>Send this message: <code>Give me the complete website as one single index.html file, with all styles and scripts inside it.</code></li>
+<li>When Claude shows the file, use the download option in the lower-right corner of the file window. If you only see the code, copy all of it, paste it into Notepad (Windows) or TextEdit in plain-text mode (Mac), and save it as <code>index.html</code>.</li>
+<li>Make a new folder on your desktop called <code>my-site</code> and put <code>index.html</code> inside it. If your site uses your own photos, put those in the same folder.</li>
+<li>Double-click <code>index.html</code>. It should open in your browser and look the same as it did in Claude. If it does, the file is ready.</li>
+</ol>
+<div class="note"><b>The file name matters.</b>It must be exactly <code>index.html</code>, all lowercase. A file saved as <code>index.html.txt</code> will not work. On Windows, turn on "File name extensions" in File Explorer's View menu to check.</div>
+
+<h2 id="step2">2. Put it online for free</h2>
+<p>Cloudflare Pages hosts simple websites at no cost. Your site gets an address ending in <code>.pages.dev</code>.</p>
+<ol class="steps">
+<li>Log in at <a href="https://dash.cloudflare.com">dash.cloudflare.com</a>.</li>
+<li>In the left menu, open <span class="ui">Workers &amp; Pages</span>, then click <span class="ui">Create application</span>.</li>
+<li>Choose the Pages option to upload your own files, labelled <span class="ui">Drag and drop your files</span>, and click <span class="ui">Get started</span>.</li>
+<li>Type a project name, for example <code>sunrise-bakery</code>. This becomes your address: <code>sunrise-bakery.pages.dev</code>. Use lowercase letters and dashes only.</li>
+<li>Drag your <code>my-site</code> folder into the upload box, or upload it as a zip file, then click <span class="ui">Deploy site</span>.</li>
+<li>Wait about a minute, then open the address Cloudflare shows you. Your website is now live, on secure https, for anyone to visit.</li>
+</ol>
+<div class="note"><b>To change the site later</b>Ask Claude for the updated <code>index.html</code>, then open your project in Workers &amp; Pages and choose <span class="ui">Create deployment</span> to upload the folder again. Your address stays the same.</div>
+<p>Free limits worth knowing: up to 1,000 files and 25 MB per file when you upload by drag and drop. A one-page website uses one or two files.</p>
+
+<h2 id="step3">3. Connect your own domain (optional)</h2>
+<p>A domain is the name people type, like <code>sunrisebakery.in</code>. Domains are not free. You rent them yearly from a registrar.</p>
+<table>
+<thead><tr><th>Domain</th><th>Typical yearly cost</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><code>.in</code></td><td>About ₹600–₹1,000 to renew, plus 18% GST</td><td>Businesses in India</td></tr>
+<tr><td><code>.com</code></td><td>About ₹900–₹1,850 to renew, plus GST</td><td>Customers anywhere</td></tr>
+</tbody>
+</table>
+<p>Registrars often sell the first year for ₹1 to ₹199, then charge the normal price. <strong>Always check the renewal price</strong> before you buy, because that is what you will pay every year after.</p>
+<p>Cloudflare also sells many domains at cost, with no markup, inside the same account. You need a card to pay.</p>
+
+<h3>Connect the domain</h3>
+<ol class="steps">
+<li>Buy the domain you want from any registrar, or from Cloudflare.</li>
+<li>If you bought it somewhere else, add it to Cloudflare first. In the dashboard, add a domain, pick the Free plan, and Cloudflare will give you two nameserver addresses.</li>
+<li>Log in to the registrar where you bought the domain, find the nameserver setting for that domain, and replace the existing nameservers with Cloudflare's two. This change can take up to 24 hours, though it is often faster.</li>
+<li>When Cloudflare shows the domain as active, open <span class="ui">Workers &amp; Pages</span>, select your project, and open <span class="ui">Custom domains</span>.</li>
+<li>Click <span class="ui">Set up a custom domain</span>, type your domain, and confirm. Cloudflare adds the settings and the security certificate for you.</li>
+</ol>
+<p>Your website now opens at your own domain. The <code>.pages.dev</code> address keeps working too.</p>
+
+<h2 id="free-domain">About "free domains"</h2>
+<p>You will see videos promising a free <code>.com</code> forever. A real <code>.com</code> or <code>.in</code> always has a yearly fee. Offers that look free usually mean one of these:</p>
+<ul>
+<li>A first-year discount, with full price on renewal.</li>
+<li>A free domain bundled with a paid hosting plan.</li>
+<li>A free name under someone else's domain, like <code>yourname.pages.dev</code>. These are fine and reliable, and this guide already gives you one.</li>
+</ul>
+<p>Avoid services that "give" you a domain but keep control of it. Freenom, once the best-known free-domain service, stopped offering new free domains in 2023, and people lost addresses they had been using.</p>
+
+<h2 id="problems">If something goes wrong</h2>
+<h3>The page is blank or shows a file list</h3>
+<p>The file is not named <code>index.html</code>, or it is inside a second folder. Upload the folder that contains <code>index.html</code> directly.</p>
+<h3>Pictures do not show</h3>
+<p>The images are not in the upload, or their names in the code do not match the file names exactly, including capital letters. Ask Claude: <code>List every image file this page needs and the exact name it expects.</code></p>
+<h3>My changes do not appear</h3>
+<p>Upload the new version with <span class="ui">Create deployment</span>, then refresh your browser. On a phone, close the tab and open it again.</p>
+<h3>The domain does not open yet</h3>
+<p>Nameserver changes can take up to 24 hours. Check that the registrar shows exactly Cloudflare's two nameservers, with nothing else listed.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Cloudflare Pages: Direct Upload</a></li>
+<li><a href="https://developers.cloudflare.com/pages/platform/custom-domains/">Cloudflare Pages: Custom domains</a></li>
+<li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">Claude Help Center: Artifacts</a></li>
+<li><a href="https://www.hostinger.com/in/tld/in-domain">Hostinger India: .in domain pricing</a> (example of first-year vs renewal pricing)</li>
+</ul>
+<p class="sources">Menus can change. If a button has a slightly different name, look for the closest match. Prices are typical ranges seen in December 2026, not quotes.</p>
+
+<footer>Tech Atlas · Clear guides to AI and technology · <a href="/">All guides</a></footer>
+</div>
+</body>
+</html>
