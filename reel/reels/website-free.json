@@ -4,14 +4,12 @@
  "sources": [
   "https://support.claude.com/en/articles/9547008-publish-and-share-artifacts"
  ],
- "handle": "@er.techatlas",
  "keyword": "WEBSITE",
  "scenes": [
   {
    "type": "hook",
-   "say": "रुको! website के लिए बीस हज़ार दे रहे हो? Claude से free में बनाओ. सिर्फ़ तीन step.",
    "cap": "Ruko! Website ke liye bees hazaar de rahe ho? Claude se free mein banao. Sirf teen step.",
-   "gstyle": "hooking viewers instantly: sudden firm 'Ruko!', amused disbelief on 'bees hazaar de rahe ho?', warm confident smile on 'Claude se free mein banao', crisp 'Sirf teen step.'; speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "gstyle": "hooking viewers instantly: playful, surprised 'Ruko!', amused disbelief on 'bees hazaar de rahe ho?', warm confident smile on 'Claude se free mein banao', crisp 'Sirf teen step.'; speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
    "cues": {
     "shrink": "Website",
     "from": "bees",
@@ -34,7 +32,6 @@
   },
   {
    "type": "prompt",
-   "say": "Step one. claude.ai खोलो और बस इतना लिखो.",
    "cap": "Step one. claude.ai|3 kholo aur bas itna likho.",
    "typed": "Make a one-page website for my bakery with the menu, timings and a WhatsApp order button.",
    "gstyle": "quick, clear and friendly, like an expert showing a trick. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
@@ -49,7 +46,6 @@
   },
   {
    "type": "build",
-   "say": "देखो! Claude खुद पूरी website बना रहा है.",
    "cap": "Dekho! Claude khud poori website bana raha hai.",
    "site": {
     "icon": "🧁",
@@ -100,7 +96,6 @@
   },
   {
    "type": "publish",
-   "say": "Step three. Publish दबाओ, link copy, और दुनिया देख सकती है.",
    "cap": "Step three. Publish dabao, link copy, aur duniya dekh sakti hai.",
    "link": "claude.ai/public/artifacts/…",
    "gstyle": "rising excitement to a proud finish on 'duniya dekh sakti hai', speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
@@ -123,7 +118,6 @@
   },
   {
    "type": "truth",
-   "say": "free plan पे भी चलता है. बस link Claude का होगा, अपना domain नहीं.",
    "cap": "Free plan pe bhi chalta hai. Bas link Claude ka hoga, apna domain nahi.",
    "good": "Works on the free plan too",
    "bad": "The link is claude.ai, not your own domain",
@@ -146,7 +140,6 @@
   },
   {
    "type": "cta",
-   "say": "अपना domain और free hosting का full guide चाहिए? Follow करो, comment करो WEBSITE, guide सीधा DM में.",
    "cap": "Apna domain aur free hosting ka full guide chahiye? Follow karo, comment karo WEBSITE, guide seedha DM mein.",
    "gstyle": "warm but urgent call to action, speaking fast; stress 'Follow karo', 'comment karo WEBSITE', 'seedha DM mein'. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
    "cues": {

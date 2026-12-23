@@ -1,0 +1,155 @@
+{
+ "id": "4-part-ai-prompt-formula",
+ "keyword": "PROMPT",
+ "checked": "24 Dec 2026",
+ "sources": [
+  "https://workspace.google.com/learning/content/gemini-prompt-guide",
+  "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+ ],
+ "facts": [
+  "Google Gemini prompt guide highlights persona, task, context, and format as key elements for effective prompt writing - https://workspace.google.com/learning/content/gemini-prompt-guide",
+  "Claude prompt engineering documentation recommends setting a clear role (persona) in system prompts to focus tone and behavior - https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct",
+  "Claude documentation states that giving clear explicit instructions and adding background context improves output quality - https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct",
+  "Claude documentation notes that specifying exact output formatting and constraints steers consistent responses - https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+ ],
+ "caption": "Getting generic answers from ChatGPT, Gemini or Claude? The problem is usually the prompt.\n\nUse 4 parts:\n1. Persona: who the AI should be\n2. Task: exactly what to do\n3. Context: the background details\n4. Format: how the answer should look\n\nSave this for your next prompt.\n\nComment PROMPT and the cheat sheet with 20 ready prompts comes to your DM.",
+ "hashtags": [
+  "#aiprompts",
+  "#chatgpt",
+  "#gemini",
+  "#claudeai",
+  "#promptengineering",
+  "#aitools",
+  "#techtips",
+  "#techinhindi"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "cap": "Ruko! AI se boring generic answers mil rahe hain? Ye simple formula sikho, ChatGPT, Gemini aur Claude smart ho jayenge.",
+   "gstyle": "hooking viewers instantly: surprised 'Ruko!', empathetic on generic answers, warm confident promise on formula; fast pace. Natural Hinglish.",
+   "cues": {
+    "shrink": "generic",
+    "emoji": "formula",
+    "stamp": "smart",
+    "chips": "simple"
+   },
+   "shout": "WAIT!",
+   "stamp": "FORMULA",
+   "emoji": "⚡",
+   "chips": [
+    "Persona",
+    "Task",
+    "Context",
+    "Format"
+   ],
+   "chipsLabel": "4 STEPS"
+  },
+  {
+   "type": "compare",
+   "cap": "Pehle ye bad prompt dekho: Write an email asking for leave. Result? Bilkul generic, kisi kaam ka nahi.",
+   "gstyle": "disappointed tone on bad prompt, amused on generic result; clear, crisp and energetic.",
+   "cues": {
+    "wrong": "Pehle",
+    "cross": "bad",
+    "right": "generic"
+   },
+   "title": "Bad prompt",
+   "wrong": {
+    "label": "BAD PROMPT",
+    "text": "Write an email asking for leave."
+   },
+   "right": {
+    "label": "WHAT IS MISSING",
+    "text": "No role, no context, no format.",
+    "icon": "💡"
+   }
+  },
+  {
+   "type": "prompt",
+   "cap": "Ab use karo 4-part formula: Persona, Task, Context, aur Format. Answer ekdum clear aur useful ho jayega!",
+   "gstyle": "teaching with passion, energetic and confident, clear emphasis on the four parts.",
+   "cues": {
+    "url": "Persona",
+    "type": "Format"
+   },
+   "step": "THE FORMULA",
+   "title": "Persona · Task · Context · Format",
+   "url": "claude.ai",
+   "greet": "How can I help today? ✨",
+   "typed": "You are my writing assistant. Write a leave email to my manager for 26–27 Dec (family function). I'm a software engineer and Priya will cover my work. Keep it polite, 3 short lines."
+  },
+  {
+   "type": "list",
+   "cap": "Persona se role do. Task se specific action. Context se background, aur Format se output control karo.",
+   "gstyle": "clear and structured breakdown, enthusiastic, friendly expert tone.",
+   "title": "The 4 parts of a good prompt",
+   "items": [
+    {
+     "icon": "👤",
+     "text": "Persona: who the AI should be",
+     "cue": "Persona"
+    },
+    {
+     "icon": "🎯",
+     "text": "Task: exactly what to do",
+     "cue": "Task"
+    },
+    {
+     "icon": "📌",
+     "text": "Context: the background details",
+     "cue": "Context"
+    },
+    {
+     "icon": "📑",
+     "text": "Format: how the answer should look",
+     "cue": "Format"
+    }
+   ]
+  },
+  {
+   "type": "truth",
+   "cap": "Sach ye hai ki AI insaan nahi hai. Agar context zero hai, toh result confused aur weak aayega.",
+   "gstyle": "honest, calm and reassuring, like a trusted expert telling the real truth.",
+   "cues": {
+    "good": "Sach",
+    "chips": "insaan",
+    "bad": "context",
+    "source": "result",
+    "shake": "confused"
+   },
+   "title": "The honest part 👇",
+   "good": "Clear prompts give precise answers",
+   "bad": "Vague prompts give generic answers",
+   "chips": [
+    "Persona ✓",
+    "Task ✓",
+    "Context ✓",
+    "Format ✓"
+   ],
+   "source": "docs.claude.com"
+  },
+  {
+   "type": "cta",
+   "cap": "Poora prompt cheatsheet chahiye? Follow karo, comment karo PROMPT, guide seedha DM mein.",
+   "gstyle": "warm but urgent call to action, fast pace; stress 'Follow karo', 'comment karo PROMPT', 'seedha DM mein'.",
+   "cues": {
+    "follow": "Follow",
+    "comment": "comment",
+    "keyword": "PROMPT"
+   },
+   "guide": [
+    "Prompt cheat sheet",
+    "+ 20 ready prompts"
+   ],
+   "guideSub": "ChatGPT · Gemini · Claude",
+   "dmText": "Here is your free prompt cheat sheet 👇",
+   "dmLink": "Prompt cheat sheet + 20 prompts"
+  }
+ ],
+ "gvoice": "voice_4odsvkv7f02c",
+ "gvoiceName": "anchor",
+ "music": "music/Pixelland.mp3",
+ "musicStart": 0,
+ "musicCredit": "Music: \"Pixelland\" Kevin MacLeod (incompetech.com) CC BY 4.0"
+}

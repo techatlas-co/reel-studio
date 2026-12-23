@@ -20,7 +20,11 @@ work = os.path.abspath(os.path.join(os.path.dirname(sys.argv[1]), "..", "..", "o
 os.makedirs(work, exist_ok=True)
 caps = [[w.split("|")[0] for w in sc["cap"].split()] for sc in spec["scenes"]]
 def spoken(ws): return " ".join(SPOKEN.get(w.rstrip(".,!?"), w.rstrip(".,!?")) + w[len(w.rstrip(".,!?")):] for w in ws)
-items = [((sc.get("gtags", "") + " " + spoken(c)).strip() + (" <long pause>" if i < len(caps) - 1 else ""), sc["gstyle"])
+PERSONA = spec.get("voiceStyle") or json.load(open(os.path.join(os.path.dirname(__file__), "reels", "_page.json"))).get("voiceStyle", "")
+def style(g):  # scene emotion first, then the page's one friendly persona (old per-scene persona tails are dropped)
+    g = re.split(r"\.?\s*Hinglish with a natural", g)[0].strip().rstrip(".")
+    return (g + ". " + PERSONA).strip()
+items = [((sc.get("gtags", "") + " " + spoken(c)).strip() + (" <long pause>" if i < len(caps) - 1 else ""), style(sc["gstyle"]))
          for i, (sc, c) in enumerate(zip(spec["scenes"], caps))]
 full = os.path.join(work, "gfull.wav")
 if not os.path.exists(full):

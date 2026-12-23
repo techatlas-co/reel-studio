@@ -217,28 +217,6 @@ Screens above are simplified drawings, so button names on your screen may differ
 <footer>Tech Atlas · Simple guides to AI and technology · <a href="/">All guides</a></footer>
 </div>
 
-<script>
-(() => {
-  const key = "ta-guide-own-domain", steps = [...document.querySelectorAll(".step")];
-  const saved = JSON.parse(localStorage.getItem(key) || "[]");
-  const update = () => {
-    const done = steps.filter(s => s.querySelector("input").checked).length;
-    document.getElementById("pbar").style.width = (done / steps.length * 100) + "%";
-    document.getElementById("ptext").textContent = done + " of " + steps.length + " done";
-    localStorage.setItem(key, JSON.stringify(steps.map(s => s.querySelector("input").checked)));
-  };
-  steps.forEach((s, i) => {
-    const box = s.querySelector("input");
-    box.checked = !!saved[i]; s.classList.toggle("done", box.checked);
-    box.addEventListener("change", () => { s.classList.toggle("done", box.checked); update(); });
-  });
-  document.querySelectorAll(".copy button").forEach(b => b.addEventListener("click", async () => {
-    const t = b.parentElement.querySelector(".txt").textContent;
-    try { await navigator.clipboard.writeText(t); } catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector(".txt")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); }
-    b.textContent = "Copied ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy message"; b.classList.remove("ok"); }, 1800);
-  }));
-  update();
-})();
-</script>
+<script src="/guide.js"></script>
 </body>
 </html>

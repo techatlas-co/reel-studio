@@ -1,8 +1,10 @@
 {
- "handle": "@er.techatlas",
+ "handle": "@techatlas.co",
  "gvoice": "voice_4odsvkv7f02c",
  "gvoiceName": "anchor",
  "music": "music/Voxel_Revolution.mp3",
  "musicStart": 0,
- "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0"
+ "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0",
+ "avatar": "assets/avatar.jpg",
+ "voiceStyle": "Friendly elder-brother energy: warm, smiling while speaking, relaxed and conversational, like sharing a cool trick with a close friend over chai. Natural ups and downs, never a news-reader or announcer tone. Hinglish with a natural Indian accent; knowledgeable and trustworthy."
 }

@@ -33,6 +33,7 @@ let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 21474836
 const CURSOR = `<svg class="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#0E0E10" stroke="#fff" stroke-width="1.6"/></svg>`;
 
 document.getElementById('hd').textContent = S.handle;
+if (S.avatar) { document.documentElement.style.setProperty('--avimg', `url(${S.avatar})`); document.body.classList.add('has-av'); }
 const cam = document.getElementById('cam');
 
 // ---------- background ----------
@@ -213,7 +214,7 @@ TEMPLATES.compare = (sc, el, X) => {
   const { st, cue } = X;
   const ti = mk(`<div class="title" style="top:10px">${esc(sc.title || 'Wrong vs Right')}</div>`, el);
   const wr = mk(`<div class="card ccard wrong" style="top:200px"><span class="tag">❌ ${esc(sc.wrong?.label || 'WRONG')}</span><div>${esc(sc.wrong?.text)}</div><i class="x"></i></div>`, el);
-  const ri = mk(`<div class="card ccard right" style="top:560px"><span class="tag">✅ ${esc(sc.right?.label || 'RIGHT')}</span><div>${esc(sc.right?.text)}</div></div>`, el);
+  const ri = mk(`<div class="card ccard right" style="top:560px"><span class="tag">${esc(sc.right?.icon || '✅')} ${esc(sc.right?.label || 'RIGHT')}</span><div>${esc(sc.right?.text)}</div></div>`, el);
   const tw = cue('wrong', 0), tx = cue('cross', 3), trr = cue('right', 6);
   ev(tw, 'whoosh', .6); ev(tx, 'buzz'); shake(tx, 16); ev(trr, 'whoosh', .6); ev(trr + .3, 'ding', .7);
   return (t) => {

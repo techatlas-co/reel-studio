@@ -34,7 +34,7 @@ STEP 2. Write the reel as JSON exactly in the schema of the example below. Rules
   truth: title, good, chips (optional list), bad, source (domain), cues{{good,chips,bad,source,shake}}  (always include one honest limit)
   cta: guide (2 short lines), guideSub, dmText, dmLink, cues{{follow,comment,keyword}}
 - Every cue value MUST be a word that appears in that scene's "cap" (the first letters of it). Cues decide when animations fire.
-- Each scene also gets "gstyle": a short acting direction for the voice (emotion + pace), ending with "Hinglish with a natural, refined Indian accent; confident expert people trust".
+- Each scene also gets "gstyle": a short acting direction for the voice (emotion + pace + which words to stress), friendly and warm, like talking to a friend. Do not describe accent or persona (added automatically).
 - Top level fields: "id" (kebab-case), "keyword": "{keyword}", "checked": "{today}", "sources": [the URLs above that you used], "facts": [each fact used, one line, with its source URL],
   "caption": Instagram caption (English, calm and premium, 3-6 short lines, ends with 'Comment {keyword} and the full guide comes to your DM.'), "hashtags": 8-12 relevant hashtags.
 Example of the exact format (different topic):

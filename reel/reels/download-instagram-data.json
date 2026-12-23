@@ -12,23 +12,22 @@
   "Downloads can be formatted as HTML for easy viewing or JSON for data portability, with options for media quality and date ranges - https://www.facebook.com/help/212802592074644",
   "Meta sends a notification when your download file is ready, and the file link remains available to download for a limited number of days - https://www.facebook.com/help/212802592074644"
  ],
- "caption": "Instagram par aapka har like, comment, search aur login history save hoti hai. Is sabhi data ki copy Accounts Center se kuch hi taps mein download kar sakte ho.\n\nComment DATA for the full guide 📩",
+ "caption": "Instagram keeps a record of your likes, comments, searches and logins.\n\nYou can download all of it in a few taps:\n1. Accounts Center → Your information and permissions\n2. Download your information\n3. Pick HTML to read it easily in your browser\n\nGood to know: the download link expires after a few days, so save the file.\n\nComment DATA and the full guide, with AI prompts to read your data, comes to your DM.",
  "hashtags": [
   "#instagramtips",
-  "#techhacks",
-  "#databackup",
-  "#accountscenter",
-  "#instagramtricks",
+  "#instagram",
+  "#privacy",
+  "#datadownload",
   "#techtips",
-  "#hinglishtech",
-  "#privacytips"
+  "#techinhindi",
+  "#aitools",
+  "#accountscenter"
  ],
  "scenes": [
   {
    "type": "hook",
-   "say": "रुको! Instagram आपकी सारी likes, comments और search history save रखता है. लेकिन आप इस पूरे data को एक साथ download कर सकते हो.",
    "cap": "Ruko! Instagram aapki saari likes, comments aur search history save rakhta hai. Lekin aap is poore data ko ek saath download kar sakte ho.",
-   "gstyle": "hooking viewers instantly: sudden firm 'Ruko!', shocked curiosity on 'likes, comments', excited promise on 'download kar sakte ho'; speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust",
+   "gstyle": "hooking viewers instantly: playful, surprised 'Ruko!', shocked curiosity on 'likes, comments', excited promise on 'download kar sakte ho'; speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust",
    "cues": {
     "shrink": "Instagram",
     "from": "saari",
@@ -37,7 +36,7 @@
     "stamp": "download",
     "chips": "poore"
    },
-   "shout": "RUKO!",
+   "shout": "WAIT!",
    "from": "Hidden",
    "to": "Downloaded",
    "stamp": "FULL DATA",
@@ -51,7 +50,6 @@
   },
   {
    "type": "prompt",
-   "say": "Step one. Accounts Center खोलो, फिर Your Information and Permissions पर जाओ और Download Choose करो.",
    "cap": "Step one. Accounts Center kholo, fir Your Information and Permissions par jao aur Download Choose karo.",
    "gstyle": "quick, clear and instructional, expert guidance. Hinglish with a natural, refined Indian accent; confident expert people trust",
    "cues": {
@@ -61,15 +59,14 @@
    "step": "1",
    "title": "Accounts Center",
    "url": "accountscenter.instagram.com",
-   "greet": "Your information and permissions ⚙️",
+   "greet": "Your information and permissions",
    "typed": "Download your information"
   },
   {
    "type": "list",
-   "say": "Step two. Full copy select करो या specific items. Format में HTML चुनना ताकि browser में आसान हो.",
    "cap": "Step two. Full copy select karo ya specific items. Format mein HTML chunna taaki browser mein aasan ho.",
    "gstyle": "clear, confident and helpful. Hinglish with a natural, refined Indian accent; confident expert people trust",
-   "title": "Data Options",
+   "title": "Choose what to download",
    "items": [
     {
      "icon": "📋",
@@ -90,7 +87,6 @@
   },
   {
    "type": "truth",
-   "say": "सच यह है कि file ready होने में थोड़ा time लगता है, और download link कुछ दिनों बाद expire हो जाता है.",
    "cap": "Sach yeh hai ki file ready hone mein thoda time lagta hai, aur download link kuch dino baad expire ho jata hai.",
    "gstyle": "honest, calm and reassuring, like a trusted expert telling the real truth. Hinglish with a natural, refined Indian accent; confident expert people trust",
    "cues": {
@@ -100,9 +96,9 @@
     "source": "link",
     "shake": "expire"
    },
-   "title": "Zaroori Baat 👇",
-   "good": "Pura data secure zip file mein milta hai",
-   "bad": "Download link limited days ke baad expire hota hai",
+   "title": "Good to know 👇",
+   "good": "You get everything in one zip file",
+   "bad": "The download link expires after a few days",
    "chips": [
     "HTML ✓",
     "JSON ✓",
@@ -112,8 +108,7 @@
   },
   {
    "type": "cta",
-   "say": "Step-by-step guide चाहिए? Follow करो, comment करो DATA, guide सीधा DM में.",
-   "cap": "Step-by-step guide chahiye? Follow karo, comment karo DATA, guide seedha DM mein.",
+   "cap": "Step-by-step guide chahiye, aur AI prompt bhi? Follow karo, comment karo DATA, guide seedha DM mein.",
    "gstyle": "warm but urgent call to action, speaking fast; stress 'Follow karo', 'comment karo DATA', 'seedha DM mein'. Hinglish with a natural, refined Indian accent; confident expert people trust",
    "cues": {
     "follow": "Follow",
@@ -121,18 +116,17 @@
     "keyword": "DATA"
    },
    "guide": [
-    "Instagram Data",
-    "Download Guide"
+    "Your Instagram data",
+    "+ AI prompts"
    ],
-   "guideSub": "Step-by-step walkthrough",
-   "dmText": "Ye lo aapka Instagram data download guide 📩",
-   "dmLink": "Instagram Data Guide"
+   "guideSub": "Step-by-step guide",
+   "dmText": "Here is your Instagram data guide 📩",
+   "dmLink": "Instagram data guide + AI prompts"
   }
  ],
- "handle": "@er.techatlas",
  "gvoice": "voice_4odsvkv7f02c",
  "gvoiceName": "anchor",
- "music": "music/Voxel_Revolution.mp3",
+ "music": "music/Funk_Game_Loop.mp3",
  "musicStart": 0,
- "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0"
+ "musicCredit": "Music: \"Funk Game Loop\" Kevin MacLeod (incompetech.com) CC BY 4.0"
 }
