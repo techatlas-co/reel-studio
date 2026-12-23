@@ -1,0 +1,15 @@
+{
+  "name": "igpage",
+  "version": "1.0.0",
+  "description": "Makes a ready-to-post Instagram Reel: expressive Hinglish voice, animated scenes, word-by-word captions, music, sound effects, cover and caption. Cost: ₹0 (Gemini free tier + this laptop). One reel ≈ 1 voice request + 1 timing request + ~10 min render.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

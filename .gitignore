@@ -1,0 +1,10 @@
+.env
+.gh/
+node_modules/
+out/
+.venv/
+.wrangler/
+reel/sfx-src/
+*.wav
+!reel/sfx/*.wav
+__pycache__/

@@ -1,0 +1,187 @@
+{
+ "id": "website-free",
+ "checked": "22 Dec 2026",
+ "sources": [
+  "https://support.claude.com/en/articles/9547008-publish-and-share-artifacts"
+ ],
+ "handle": "@er.techatlas",
+ "keyword": "WEBSITE",
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "रुको! website के लिए बीस हज़ार दे रहे हो? Claude से free में बनाओ. सिर्फ़ तीन step.",
+   "cap": "Ruko! Website ke liye bees hazaar de rahe ho? Claude se free mein banao. Sirf teen step.",
+   "gstyle": "hooking viewers instantly: sudden firm 'Ruko!', amused disbelief on 'bees hazaar de rahe ho?', warm confident smile on 'Claude se free mein banao', crisp 'Sirf teen step.'; speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "shrink": "Website",
+    "from": "bees",
+    "emoji": "ho",
+    "strike": "Claude",
+    "stamp": "free",
+    "chips": "teen"
+   },
+   "shout": "WAIT!",
+   "from": "₹20,000",
+   "to": "₹0",
+   "stamp": "FREE",
+   "emoji": "🤯",
+   "chips": [
+    "1",
+    "2",
+    "3"
+   ],
+   "chipsLabel": "STEPS"
+  },
+  {
+   "type": "prompt",
+   "say": "Step one. claude.ai खोलो और बस इतना लिखो.",
+   "cap": "Step one. claude.ai|3 kholo aur bas itna likho.",
+   "typed": "Make a one-page website for my bakery with the menu, timings and a WhatsApp order button.",
+   "gstyle": "quick, clear and friendly, like an expert showing a trick. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "url": "claude.ai",
+    "type": "bas"
+   },
+   "step": "1",
+   "title": "Open claude.ai",
+   "url": "claude.ai",
+   "greet": "What should we build today? ✨"
+  },
+  {
+   "type": "build",
+   "say": "देखो! Claude खुद पूरी website बना रहा है.",
+   "cap": "Dekho! Claude khud poori website bana raha hai.",
+   "site": {
+    "icon": "🧁",
+    "name": "Sunrise Bakery",
+    "tag": "Fresh daily · 8am – 9pm",
+    "nav": "Menu · Timing · Contact",
+    "hero": "🎂",
+    "items": [
+     [
+      "🎂",
+      "Chocolate cake",
+      "₹450"
+     ],
+     [
+      "🍪",
+      "Butter cookies",
+      "₹180"
+     ],
+     [
+      "🥖",
+      "Sourdough",
+      "₹220"
+     ]
+    ],
+    "button": "💬 WhatsApp par order karo"
+   },
+   "gstyle": "genuinely impressed, 'look at this' energy, speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "done": "raha"
+   },
+   "title": "Building…",
+   "titleDone": "Done! ✅",
+   "codeLabel": "Claude is writing…",
+   "code": [
+    "<section class=\"hero\">",
+    "  <h1>Sunrise Bakery</h1>",
+    "  <p>Fresh daily 8am–9pm</p>",
+    "</section>",
+    "<ul class=\"menu\">",
+    "  <li>Chocolate cake ₹450</li>",
+    "  <li>Butter cookies ₹180</li>",
+    "  <li>Sourdough ₹220</li>",
+    "</ul>",
+    "<a class=\"wa\" href=\"wa.me/…\">",
+    "  WhatsApp par order",
+    "</a>"
+   ]
+  },
+  {
+   "type": "publish",
+   "say": "Step three. Publish दबाओ, link copy, और दुनिया देख सकती है.",
+   "cap": "Step three. Publish dabao, link copy, aur duniya dekh sakti hai.",
+   "link": "claude.ai/public/artifacts/…",
+   "gstyle": "rising excitement to a proud finish on 'duniya dekh sakti hai', speaking fast. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "click": "dabao",
+    "link": "link",
+    "toast": "copy",
+    "live": "duniya"
+   },
+   "step": "3",
+   "title": "Publish → Live 🌍",
+   "doc": "🧁 Bakery website",
+   "button": "Publish",
+   "toast": "Link copied ✓",
+   "phone": {
+    "emoji": "🎂",
+    "name": "Sunrise Bakery",
+    "button": "💬 Order"
+   }
+  },
+  {
+   "type": "truth",
+   "say": "free plan पे भी चलता है. बस link Claude का होगा, अपना domain नहीं.",
+   "cap": "Free plan pe bhi chalta hai. Bas link Claude ka hoga, apna domain nahi.",
+   "good": "Works on the free plan too",
+   "bad": "The link is claude.ai, not your own domain",
+   "gstyle": "honest, calm and reassuring, like a trusted expert telling the real truth. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "good": "Free",
+    "chips": "plan",
+    "bad": "Bas",
+    "source": "Claude",
+    "shake": "domain"
+   },
+   "title": "The honest part 👇",
+   "chips": [
+    "Free ✓",
+    "Pro ✓",
+    "Max ✓",
+    "Ultra ✓"
+   ],
+   "source": "support.claude.com"
+  },
+  {
+   "type": "cta",
+   "say": "अपना domain और free hosting का full guide चाहिए? Follow करो, comment करो WEBSITE, guide सीधा DM में.",
+   "cap": "Apna domain aur free hosting ka full guide chahiye? Follow karo, comment karo WEBSITE, guide seedha DM mein.",
+   "gstyle": "warm but urgent call to action, speaking fast; stress 'Follow karo', 'comment karo WEBSITE', 'seedha DM mein'. Hinglish with a natural, refined Indian accent; confident expert people trust; real human, never robotic",
+   "cues": {
+    "follow": "Follow",
+    "comment": "comment",
+    "keyword": "WEBSITE"
+   },
+   "guide": [
+    "Your own domain +",
+    "free hosting"
+   ],
+   "dmText": "Here is your free guide 👇",
+   "dmLink": "Own domain + free hosting"
+  }
+ ],
+ "gvoice": "voice_4odsvkv7f02c",
+ "gvoiceName": "anchor",
+ "music": "music/Voxel_Revolution.mp3",
+ "musicStart": 0,
+ "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0",
+ "caption": "Don't pay ₹20,000 for a website before you see this.\n\nBuild one free with Claude in 3 steps:\n1. Open claude.ai and describe what you need\n2. Claude builds the full site\n3. Publish and share the link\n\nThe honest part: the link is on claude.ai, not your own domain.\n\nWant your own domain + free hosting? Follow and comment WEBSITE — the full guide comes to your DM.",
+ "hashtags": [
+  "#claude",
+  "#claudeai",
+  "#aitools",
+  "#website",
+  "#freewebsite",
+  "#nocode",
+  "#aitips",
+  "#techtips",
+  "#smallbusiness",
+  "#ai",
+  "#techinhindi"
+ ],
+ "facts": [
+  "Free, Pro, Max and Ultra plans can Publish an artifact to a public link; links are claude.ai URLs, custom domains not supported - https://support.claude.com/en/articles/9547008-publish-and-share-artifacts"
+ ]
+}
