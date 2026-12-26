@@ -1,5 +1,6 @@
 // Tech Atlas DM bot (Cloudflare Worker, free plan).
 // Comment a keyword -> private DM with an "I'm following" button -> we check the follow -> guide link (or ask again).
+// Any comment counts: the guide is the one for that reel (or the keyword typed).
 // Gets comments two ways: Meta webhook (instant) and a 10-minute check of the latest reels (backup).
 // Secrets: IG_TOKEN, VERIFY_TOKEN, APP_SECRET (optional, checks webhook signatures). KV: STATE (handled comment ids).
 
@@ -62,14 +63,25 @@ const guideMsg = (kw) => ({
   } },
 });
 
-// One comment: dedupe, private DM with follow button, short public reply.
-async function onComment(env, c) {
-  if (!c?.id || c.from?.id === env.IG_USER_ID) return;
-  const kw = findKeyword(c.text);
+// Which guide belongs to which reel: queue.json (reel id -> keyword) + KV posted:<reel id> = Instagram media id.
+async function mediaKeyword(env, mediaId) {
+  if (!mediaId) return null;
+  const queue = await (await fetch(SITE + "/media/queue.json", { cf: { cacheTtl: 300 } })).json().catch(() => []);
+  for (const q of queue) if ((await env.STATE.get("posted:" + q.id)) === mediaId) return q.keyword;
+  return null;
+}
+
+// One comment (any text): dedupe, private DM with follow button, short public reply.
+// The guide is the keyword in the comment if there is one, else the guide of the reel it was left on.
+async function onComment(env, c, mediaId) {
+  if (!c?.id || c.from?.id === env.IG_USER_ID || c.parent_id) return; // skip our own replies and reply threads
+  const kw = findKeyword(c.text) || await mediaKeyword(env, mediaId || c.media?.id);
   if (!kw) return;
   if (await env.STATE.get("c:" + c.id)) return;
   await env.STATE.put("c:" + c.id, kw, { expirationTtl: 60 * 60 * 24 * 30 });
   let r = await send(env, { comment_id: c.id }, followButton(kw));
+  // Meta sometimes answers "unexpected error" (code 2) even though the DM went out: treat it as sent.
+  if (!r.ok && r.error?.code === 2) r = { ok: true };
   if (!r.ok) // some accounts can't get buttons in a first private reply: fall back to plain text
     r = await send(env, { comment_id: c.id }, { text: `Hi! 👋 Your free guide "${GUIDES[kw].title}" is ready. Follow ${HANDLE}, then reply ${kw} here and the link comes to you.` });
   if (r.ok) await api(env, "POST", `${c.id}/replies`, { message: PUBLIC_REPLIES[Math.floor(Math.random() * PUBLIC_REPLIES.length)] });
@@ -105,8 +117,8 @@ async function checkSignature(req, body, env) {
 async function poll(env) {
   const media = await api(env, "GET", `${env.IG_USER_ID}/media`, { fields: "id", limit: "3" });
   for (const md of media.data || []) {
-    const cm = await api(env, "GET", `${md.id}/comments`, { fields: "id,text,from,timestamp", limit: "50" });
-    for (const c of cm.data || []) await onComment(env, c);
+    const cm = await api(env, "GET", `${md.id}/comments`, { fields: "id,text,from,timestamp,parent_id", limit: "50" });
+    for (const c of cm.data || []) await onComment(env, c, md.id);
   }
 }
 
