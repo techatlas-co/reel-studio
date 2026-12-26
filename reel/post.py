@@ -6,7 +6,7 @@
 import datetime, json, os, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SITE = "https://techatlas-guides.pages.dev"          # where reel files are hosted (site/media/<id>.mp4)
+SITE = "https://techatlas-guides.igpage.workers.dev"          # where reel files are hosted (site/media/<id>.mp4)
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 DRY = "--dry" in sys.argv
 

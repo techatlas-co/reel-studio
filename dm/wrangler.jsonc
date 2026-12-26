@@ -1,0 +1,9 @@
+{
+  "name": "techatlas-dm",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "kv_namespaces": [{ "binding": "STATE", "id": "90e6fd8144cd4763b62b32ce43f84f29" }],
+  "vars": { "IG_USER_ID": "17841457177567791" }
+}

@@ -16,6 +16,7 @@ open(os.path.join(post, "sources.txt"), "w").write(f"Checked: {spec.get('checked
 media = os.path.join(os.path.dirname(__file__), "..", "site", "media"); os.makedirs(media, exist_ok=True)
 shutil.copy(os.path.join(post, "reel.mp4"), os.path.join(media, spec["id"] + ".mp4"))
 shutil.copy(os.path.join(post, "cover.jpg"), os.path.join(media, spec["id"] + ".jpg"))
+shutil.copy(os.path.join(post, "caption.txt"), os.path.join(media, spec["id"] + ".txt"))   # the DM bot posts with this caption
 mb = os.path.getsize(os.path.join(post, "reel.mp4")) / 1e6
 if mb > 24: print(f"WARNING: reel is {mb:.1f} MB, above the 25 MB hosting limit")
 print("ready to post ->", post)
