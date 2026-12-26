@@ -1,10 +1,1 @@
-{
- "handle": "@techatlas.co",
- "gvoice": "voice_4odsvkv7f02c",
- "gvoiceName": "anchor",
- "music": "music/Voxel_Revolution.mp3",
- "musicStart": 0,
- "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0",
- "avatar": "assets/avatar.jpg",
- "voiceStyle": "Friendly elder-brother energy: warm, smiling while speaking, relaxed and conversational, like sharing a cool trick with a close friend over chai. Natural ups and downs, never a news-reader or announcer tone. Hinglish with a natural Indian accent; knowledgeable and trustworthy."
-}
+{"handle": "@techatlas.co", "gvoice": "Puck", "gvoiceName": "Puck", "music": "music/Voxel_Revolution.mp3", "musicStart": 0, "musicCredit": "Music: \"Voxel Revolution\" Kevin MacLeod (incompetech.com) CC BY 4.0", "avatar": "assets/avatar.jpg", "voiceStyle": "Top viral Indian tech creator on Instagram Reels: high energy, fast and punchy, big smile in the voice, dramatic little pause before each reveal, strong emphasis on key words, playful and confident, like telling a friend a crazy secret. Never flat, never like a news reader. Hinglish with a natural Indian accent."}

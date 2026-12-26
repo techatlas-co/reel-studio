@@ -30,6 +30,8 @@ if (preview) {
     await p.evaluate((t) => window.render(t), s);
     await p.screenshot({ path: path.join(work, `prev-${s}.jpg`), type: "jpeg", quality: 85 });
   }
+  await p.evaluate(() => window.renderCover());
+  await p.screenshot({ path: path.join(work, "prev-cover.jpg"), type: "jpeg", quality: 85 });
   console.log("preview frames in", work); await b.close(); process.exit(0);
 }
 

@@ -58,9 +58,9 @@ TEMPLATES.hook = (sc, el, X) => {
   const prefix = hasFrom ? String(sc.from).match(/^[^\d]*/)[0] : '';
   const price = hasFrom ? mk(`<div class="price">${esc(prefix)}<span>${esc(String(sc.from).slice(prefix.length))}</span></div>`, el) : null;
   const strike = hasFrom ? mk(`<div id="strike" style="width:780px"></div>`, el) : null;
-  const stamp = sc.stamp ? mk(`<div class="stampF">${esc(sc.stamp)}</div>`, el) : null;
+  const stamp = sc.stamp ? mk(`<div class="stampF" style="top:${hasFrom ? 560 : 640}px"><span>${esc(sc.stamp)}</span></div>`, el) : null;
   const emo = sc.emoji ? mk(`<div class="abs" style="left:720px;top:150px;font-size:150px">${sc.emoji}</div>`, el) : null;
-  const chips = sc.chips ? mk(`<div class="steps3">${sc.chips.map((c) => `<span>${esc(c)}</span>`).join('')}${sc.chipsLabel ? `<b>${esc(sc.chipsLabel)}</b>` : ''}</div>`, el) : null;
+  const chips = sc.chips ? mk(`<div class="steps3"${sc.stamp ? ' style="top:960px"' : ''}>${sc.chips.map((c) => `<span>${esc(c)}</span>`).join('')}${sc.chipsLabel ? `<b>${esc(sc.chipsLabel)}</b>` : ''}</div>`, el) : null;
   const tShrink = cue('shrink', 1), tFrom = cue('from', 4), tEmo = cue('emoji', 8), tStrike = cue('strike', 9), tStamp = cue('stamp', 11), tChips = cue('chips', 15);
   ev(st + .02, 'boom'); shake(st + .02, 34);
   if (price) { ev(tFrom, 'boom', .8); shake(tFrom, 28); ev(tStrike, 'swish'); }
@@ -307,6 +307,7 @@ document.querySelectorAll('.title').forEach((el) => {
   while (el.scrollWidth > 920 && fs > 60) { fs -= 4; el.style.fontSize = fs + 'px'; el.style.letterSpacing = (-fs / 32) + 'px'; }
   if (el.scrollWidth > 920) el.style.whiteSpace = 'normal';
 });
+document.querySelectorAll('.stampF span').forEach((el) => { let fs = 150; while (el.offsetWidth > 820 && fs > 70) { fs -= 6; el.style.fontSize = fs + 'px'; } });
 document.querySelectorAll('.steps3').forEach((el) => { let k = 1; while (el.scrollWidth > 920 && k > .5) { k -= .05; el.style.transform = `scale(${k})`; el.style.transformOrigin = 'center'; } });
 window.render = (t) => {
   drawBg(t);
